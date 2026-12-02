@@ -47,6 +47,8 @@ services:
     restart: always
     ports:
       - 4003:3000
+    volumes:
+      - ./configs/test-oeb2.config.json:/app/config/config.json:ro
     labels:
       - "com.centurylinklabs.watchtower.enable=true"
   oeb-nuxt-preprod-v3:
