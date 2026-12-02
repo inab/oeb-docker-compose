@@ -45,6 +45,10 @@ services:
   oeb-nuxt-test2:
     image: ghcr.io/inab/openebench-nuxt-v3:test2
     restart: always
+    environment:
+      - NODE_ENV=production
+      # Set NUXT_AUTH_SECRET (openssl rand -hex 32)
+      - NUXT_AUTH_SECRET=${NUXT_AUTH_SECRET:-}
     ports:
       - 4003:3000
     volumes:
